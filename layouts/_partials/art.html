@@ -1,0 +1,4 @@
+{{- /* 글의 대표 그림: assets/art/<slug>.svg 의 도형을 타일 위에 그대로 넣는다. 없으면 기본 그림. */ -}}
+{{- $slug := .Params.slug | default "" }}
+{{- $r := resources.Get (printf "art/%s.svg" $slug) | default (resources.Get "art/default.svg") }}
+<svg class="art" viewBox="0 0 120 120" aria-hidden="true" style="view-transition-name:a-{{ .File.UniqueID }}"><rect class="tile" width="120" height="120" rx="26"/>{{ $r.Content | safeHTML }}</svg>

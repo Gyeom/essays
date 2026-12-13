@@ -1,0 +1,37 @@
+baseURL = 'https://gyeom.github.io/essays/'
+languageCode = 'ko-kr'
+title = 'Gyeom'
+hasCJKLanguage = true
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  author = 'Gyeom'
+  description = '일하면서 든 생각을 정리하는 글.'
+  github = 'https://github.com/Gyeom'
+  # 공유 미리보기 기본 이미지 (static/ 기준 경로). 글마다 front matter 의 image 로 덮어쓴다.
+  ogImage = ''
+
+[permalinks]
+  posts = '/:slug/'
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML']
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[sitemap]
+  changefreq = 'weekly'
+
+[services.rss]
+  limit = 30
+
+# 따옴표를 자동으로 바꾸지 않는다 (한글 뒤에서 한쪽만 바뀌는 문제 방지)
+[markup.goldmark.extensions.typographer]
+  disable = true
+
+# 단독 이미지를 문단으로 감싸지 않는다 (그림 설명을 붙이기 위함)
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false

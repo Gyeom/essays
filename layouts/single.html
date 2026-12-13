@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" }}
+<article>
+  <header class="page-head">
+    {{ if $isPost }}{{ partial "art.html" . }}{{ end }}
+    <h1{{ if $isPost }} style="view-transition-name:t-{{ .File.UniqueID }}"{{ end }}>{{ .Title }}</h1>
+    {{- if $isPost }}
+    <p class="meta rise" style="--i:1"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time> · 읽는 데 {{ .ReadingTime }}분</p>
+    {{- end }}
+  </header>
+  <div class="prose rise" style="--i:2">
+    {{ .Content }}
+  </div>
+</article>
+{{- if $isPost }}
+<footer class="post-foot">
+  <button class="copy-link" type="button" data-url="{{ .Permalink }}">링크 복사</button>
+  <nav class="near" aria-label="다른 글">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>이전 글</span>{{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>다음 글</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  <a class="back" href="{{ "/" | relURL }}">글 목록</a>
+</footer>
+{{- end }}
+{{ end }}

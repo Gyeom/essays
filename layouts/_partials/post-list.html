@@ -1,0 +1,18 @@
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- if $posts }}
+<p class="posts-head rise" style="--i:2"><span>글</span><span>{{ len $posts }}편</span></p>
+<ul class="posts">
+  {{- range $i, $p := $posts }}
+  <li class="rise" style="--i:{{ add $i 3 }}">
+    <a class="art-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "art.html" . }}</a>
+    <div>
+      <a class="title" href="{{ .RelPermalink }}" style="view-transition-name:t-{{ .File.UniqueID }}">{{ .Title }}</a>
+      {{ with .Params.summary }}<p class="sum">{{ . }}</p>{{ end }}
+      <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time> · 읽는 데 {{ .ReadingTime }}분</p>
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="empty rise" style="--i:2">아직 올린 글이 없습니다.</p>
+{{- end }}

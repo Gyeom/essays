@@ -1,0 +1,6 @@
+<header class="site-header rise" style="--i:0">
+  <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <a href="{{ "about/" | relURL }}"{{ if eq .RelPermalink ("about/" | relURL) }} aria-current="page"{{ end }}>소개</a>
+  <a href="{{ "index.xml" | relURL }}">RSS</a>
+  <button class="theme-toggle" type="button" aria-label="밝은 화면과 어두운 화면 전환"><span></span></button>
+</header>

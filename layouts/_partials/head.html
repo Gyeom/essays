@@ -1,0 +1,43 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')})})()</script>
+{{- $title := site.Title }}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end }}
+{{- $desc := or .Params.summary .Description site.Params.description }}
+{{- $isPost := and .IsPage (eq .Section "posts") }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | relURL }}">
+<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+{{- $og := partial "og-image.html" . }}
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta property="og:image:width" content="{{ $og.Width }}">
+<meta property="og:image:height" content="{{ $og.Height }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:author" content="{{ site.Params.author }}">
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $desc "image" $og.Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "url" .Permalink "inLanguage" "ko" "author" (dict "@type" "Person" "name" site.Params.author "url" site.Params.github) | jsonify | safeJS }}</script>
+{{- end }}
+
+<link rel="preload" href="{{ "fonts/MaruBuri-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face { font-family: "MaruBuri"; font-weight: 400; font-display: swap; src: url("{{ "fonts/MaruBuri-Regular.woff2" | relURL }}") format("woff2"); }
+@font-face { font-family: "MaruBuri"; font-weight: 600; font-display: swap; src: url("{{ "fonts/MaruBuri-SemiBold.woff2" | relURL }}") format("woff2"); }
+@font-face { font-family: "MaruBuri"; font-weight: 700; font-display: swap; src: url("{{ "fonts/MaruBuri-Bold.woff2" | relURL }}") format("woff2"); }
+</style>
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

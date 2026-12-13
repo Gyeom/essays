@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{- $isPost := and .IsPage (eq .Section "posts") }}
+{{ if $isPost }}<div class="progress" aria-hidden="true"><span></span></div>{{ end }}
+<div class="wrap">
+{{ partial "header.html" . }}
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var tg = document.querySelector('.theme-toggle');
+  if (tg) tg.addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+  var bar = document.querySelector('.progress span');
+  if (bar) {
+    var update = function () {
+      var max = root.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+  var copy = document.querySelector('.copy-link');
+  if (copy && navigator.clipboard) copy.addEventListener('click', function () {
+    navigator.clipboard.writeText(copy.dataset.url).then(function () {
+      var label = copy.textContent;
+      copy.textContent = '복사했습니다';
+      setTimeout(function () { copy.textContent = label; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>
