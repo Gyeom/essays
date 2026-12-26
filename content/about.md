@@ -10,4 +10,4 @@ summary: "이 블로그와 글쓴이에 대하여."
 
 여기 적힌 것은 결론이 아니라 그 시점의 생각입니다. 시간이 지나면 달라질 수 있습니다.
 
-글에 대한 이야기는 [GitHub](https://github.com/Gyeom)로 전해 주세요.
+글에 대한 이야기는 [koreatech93@naver.com](mailto:koreatech93@naver.com)으로 전해 주세요.
