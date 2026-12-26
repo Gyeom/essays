@@ -150,6 +150,8 @@ time, .meta { font-family: var(--sans); font-size: 13px; line-height: 1.6; color
 .prose sup a:not(.anchor), .prose .footnote-backref { background: none !important; color: var(--ac); }
 
 /* 글 아래 */
+.comments { margin-top: 72px; min-height: 1px; }
+.comments + .post-foot { margin-top: 40px; }
 .post-foot { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 13.5px; color: var(--mu); }
 .copy-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color .2s; }
 .copy-link:hover, .back:hover { color: var(--ink); }
@@ -197,6 +199,6 @@ time, .meta { font-family: var(--sans); font-size: 13px; line-height: 1.6; color
 }
 
 @media print {
-  .site-header, .site-footer, .post-foot, .progress { display: none; }
+  .site-header, .site-footer, .post-foot, .comments, .progress { display: none; }
   body { background: #fff; color: #000; }
 }

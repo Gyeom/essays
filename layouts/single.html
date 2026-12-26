@@ -13,6 +13,7 @@
   </div>
 </article>
 {{- if $isPost }}
+{{ partial "comments.html" . }}
 <footer class="post-foot">
   <button class="copy-link" type="button" data-url="{{ .Permalink }}">링크 복사</button>
   <nav class="near" aria-label="다른 글">
